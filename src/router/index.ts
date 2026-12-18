@@ -27,9 +27,22 @@ const routes = [
     component: () => import(`../views/news/TheNewsListPage.vue`),
   },
   {
-    path: "/colib",
-    name: "colib",
-    component: () => import(`../views/colib/TheColibPage.vue`),
+    path: "/library",
+    name: "library",
+    component: () => import(`../views/library/TheColibPage.vue`),
+    children: [
+      {
+        path: "v-button",
+        name: "v-button",
+        component: () => import(`../views/library/components/VButtonColib.vue`),
+      },
+      {
+        path: "icon-button",
+        name: "icon-button",
+        component: () =>
+          import(`../views/library/components/IconButtonColib.vue`),
+      },
+    ],
   },
   {
     path: "/access-denied",

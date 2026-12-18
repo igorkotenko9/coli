@@ -1,35 +1,24 @@
 <template>
   <div class="the-colib-page">
     <VPageNavigation menu-name="Компоненты" :navigation-data="componentsList" />
-    <ComponentView />
+    <RouterView v-slot="{ Component }">
+      <Component :is="Component" />
+    </RouterView>
   </div>
 </template>
 
 <script lang="ts">
 import { ref } from "vue";
+import { RouterView } from "vue-router";
 
 import { useAxios } from "@hooks/useAxios";
 
-import ComponentView from "@components/ComponentView/ComponentView.vue";
 import VPageNavigation from "@components/VPageNavigation/VPageNavigation.vue";
 import { type PageNavigationGroupData } from "@components/VPageNavigation/VPageNavigation.vue";
 </script>
 
 <script setup lang="ts">
 const componentsList = ref<PageNavigationGroupData>();
-
-// const test = [
-//   {
-//     id: "11001",
-//     name: "VButton",
-//     to: "/v-button",
-//   },
-//   {
-//     id: "11002",
-//     name: "IconButton",
-//     to: "/icon-button",
-//   },
-// ];
 
 const getList = async () => {
   const { execute, data } = useAxios<{

@@ -96,7 +96,7 @@ const navbarTestData = {
     {
       id: "1",
       text: "tColibUI",
-      to: "/colib",
+      to: "/library",
     },
     {
       id: "2",

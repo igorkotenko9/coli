@@ -9,12 +9,12 @@
             {
               "id": "11001",
               "name": "VButton",
-              "to": "/v-button"
+              "to": "/library/v-button"
             },
             {
               "id": "11002",
               "name": "IconButton",
-              "to": "/icon-button"
+              "to": "/library/icon-button"
             }
           ]
         },
@@ -25,37 +25,37 @@
             {
               "id": "12001",
               "name": "VField",
-              "to": "/v-field"
+              "to": "/library/v-field"
             },
             {
               "id": "12002",
               "name": "VInput",
-              "to": "/v-input"
+              "to": "/library/v-input"
             },
             {
               "id": "12003",
               "name": "VTextField",
-              "to": "/v-text-field"
+              "to": "/library/v-text-field"
             },
             {
               "id": "12004",
               "name": "VEmailField",
-              "to": "/v-email-field"
+              "to": "/library/v-email-field"
             },
             {
               "id": "12005",
               "name": "VPasswordField",
-              "to": "/v-password-field"
+              "to": "/library/v-password-field"
             },
             {
               "id": "12006",
               "name": "VPhoneField",
-              "to": "/v-phone-field"
+              "to": "/library/v-phone-field"
             },
             {
               "id": "12007",
               "name": "VSelect",
-              "to": "/v-select"
+              "to": "/library/v-select"
             }
           ]
         }
