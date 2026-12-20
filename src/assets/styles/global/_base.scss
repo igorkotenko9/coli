@@ -139,3 +139,10 @@ input {
 
   outline: none;
 }
+
+code {
+  padding-inline: 4px;
+
+  background-color: var(--app-color-brown-pale);
+  border-radius: 4px;
+}

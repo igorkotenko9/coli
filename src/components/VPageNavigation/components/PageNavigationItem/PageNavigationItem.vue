@@ -1,6 +1,11 @@
 <template>
   <div class="page-navigation-item" :class="[isActiveItem]">
-    <LinkButton mode="link" :to="itemData?.to">{{ itemData?.name }}</LinkButton>
+    <LinkButton
+      class="page-navigation-item__link"
+      mode="link"
+      :to="itemData?.to"
+      >{{ itemData?.name }}</LinkButton
+    >
   </div>
 </template>
 
@@ -73,6 +78,12 @@ const isActiveItem = computed(() => {
 
   &:active {
     background-color: var(--app-color-primary-light);
+  }
+
+  &__link {
+    display: block;
+
+    width: 100%;
   }
 }
 </style>
