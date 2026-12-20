@@ -1,9 +1,11 @@
 <template>
   <div class="the-colib-page">
     <VPageNavigation menu-name="Компоненты" :navigation-data="componentsList" />
-    <RouterView v-slot="{ Component }">
-      <Component :is="Component" />
-    </RouterView>
+    <div class="the-colib-page__component">
+      <RouterView v-slot="{ Component }">
+        <Component :is="Component" />
+      </RouterView>
+    </div>
   </div>
 </template>
 
@@ -43,5 +45,9 @@ getList();
   gap: 32px;
 
   padding: 32px;
+
+  &__component {
+    width: -webkit-fill-available;
+  }
 }
 </style>

@@ -34,13 +34,12 @@ const routes = [
       {
         path: "v-button",
         name: "v-button",
-        component: () => import(`../views/library/components/VButtonColib.vue`),
+        component: () => import(`../views/library/items/VButtonColib.vue`),
       },
       {
         path: "icon-button",
         name: "icon-button",
-        component: () =>
-          import(`../views/library/components/IconButtonColib.vue`),
+        component: () => import(`../views/library/items/IconButtonColib.vue`),
       },
     ],
   },
