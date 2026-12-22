@@ -16,6 +16,7 @@
           class="top-navbar__menu-item"
           :is-show-mobile-menu="isShowMobileMenu"
           :navbar-menu-data="navbarData?.navbarMenuData"
+          @update:is-show-mobile-menu="mobileMenuButtonHandler"
         />
       </div>
 

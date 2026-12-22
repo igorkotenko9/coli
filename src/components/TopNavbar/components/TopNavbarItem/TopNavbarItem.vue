@@ -1,13 +1,18 @@
 <template>
   <div class="top-navbar-item">
-    <LinkButton class="top-navbar-item__link" mode="link" :url="to">{{
-      props.text
-    }}</LinkButton>
+    <LinkButton
+      class="top-navbar-item__link"
+      :class="{ 'top-navbar-item__link--active': isActive }"
+      mode="link"
+      :url="to"
+      >{{ props.text }}</LinkButton
+    >
   </div>
 </template>
 
 <script lang="ts">
-import { type ExtractPropTypes } from "vue";
+import { type ExtractPropTypes, computed } from "vue";
+import { useRoute } from "vue-router";
 
 import { propsFactory } from "@utils";
 
@@ -22,6 +27,12 @@ export type Props = ExtractPropTypes<ReturnType<typeof getProps>>;
 
 <script setup lang="ts">
 const props = defineProps(getProps());
+
+const route = useRoute();
+
+const componentName = computed(() => `/${String(route.matched[0]?.name)}`);
+
+const isActive = computed<boolean>(() => props.to === componentName.value);
 </script>
 
 <style scoped lang="scss">
@@ -48,6 +59,37 @@ const props = defineProps(getProps());
 
   &__link {
     align-self: center;
+
+    color: var(--app-color-primary-norm);
+
+    transition-duration: 0.5s;
+
+    &:hover {
+      color: var(--app-color-primary-dark);
+    }
+
+    &:active {
+      color: var(--app-color-primary-light);
+    }
+
+    &--active {
+      padding: 2px;
+
+      color: var(--app-color-background);
+
+      background-color: var(--app-color-primary-norm);
+      border-radius: 4px;
+
+      &:hover {
+        color: var(--app-color-background);
+
+        background-color: var(--app-color-primary-light);
+      }
+
+      &:active {
+        color: var(--app-color-primary-pale);
+      }
+    }
   }
 
   &__button {
