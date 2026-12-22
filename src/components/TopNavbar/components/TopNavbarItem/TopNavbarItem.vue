@@ -60,6 +60,8 @@ const isActive = computed<boolean>(() => props.to === componentName.value);
   &__link {
     align-self: center;
 
+    padding: 2px;
+
     color: var(--app-color-primary-norm);
 
     transition-duration: 0.5s;
@@ -73,8 +75,6 @@ const isActive = computed<boolean>(() => props.to === componentName.value);
     }
 
     &--active {
-      padding: 2px;
-
       color: var(--app-color-background);
 
       background-color: var(--app-color-primary-norm);

@@ -99,7 +99,7 @@ const iconVariationClass = computed(
     --icon-color: var(--app-color-primary-norm);
 
     &:hover {
-      --icon-color: var(--app-color-primary-light);
+      --icon-color: var(--app-color-background);
       --icon-background-color: var(--app-color-primary-dark);
     }
 
@@ -118,8 +118,8 @@ const iconVariationClass = computed(
   }
 
   &--active {
-    --icon-color: var(--app-color-primary-light);
-    --icon-background-color: var(--app-color-secondary-norm);
+    --icon-color: var(--app-color-background);
+    --icon-background-color: var(--app-color-primary-norm);
   }
 
   &--circle {

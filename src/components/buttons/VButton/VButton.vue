@@ -29,7 +29,7 @@ import { type VIconIconsNames } from "@components/VIcon";
 import EasyLoader from "@components/loaders/EasyLoader/EasyLoader.vue";
 
 export type SizeButton = "large" | "middle" | "small";
-export type VariationButton = "accent" | "primary" | "supporting";
+export type VariationButton = "accent" | "accept" | "primary" | "supporting";
 export type IconPositions = "left" | "right";
 
 const props = defineProps({
@@ -158,6 +158,27 @@ const iconDynamicClasses = computed(() => {
   }
 
   &--accent:is(&--disabled) {
+    --icon-color: var(--app-color-background-dark);
+
+    background-color: var(--app-color-brown-light);
+  }
+
+  &--accept {
+    --ripple-color: var(--app-color-green-light);
+    --icon-color: var(--app-color-background);
+
+    background-color: var(--app-color-green-norm);
+
+    &:hover {
+      background-color: var(--app-color-green-dark);
+    }
+
+    &:active {
+      --icon-color: var(--app-color-white);
+    }
+  }
+
+  &--accept:is(&--disabled) {
     --icon-color: var(--app-color-background-dark);
 
     background-color: var(--app-color-brown-light);
