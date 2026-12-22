@@ -44,7 +44,7 @@
         ><ComponentLibraryViewInfo name="Варианты стилистики">
           Задается с помощью пропса <code>variation</code>.
           <div class="v-button-colib__visual-block">
-            <div class="v-button-colib__visual-block-column">
+            <div class="v-button-colib__visual-block-row">
               <div class="v-button-colib__visual-block-cell">
                 <VButton>Кнопка</VButton>
               </div>
@@ -59,7 +59,7 @@
                 </p>
               </div>
             </div>
-            <div class="v-button-colib__visual-block-column">
+            <div class="v-button-colib__visual-block-row">
               <div class="v-button-colib__visual-block-cell">
                 <VButton variation="accent">Кнопка</VButton>
               </div>
@@ -73,7 +73,7 @@
                 </p>
               </div>
             </div>
-            <div class="v-button-colib__visual-block-column">
+            <div class="v-button-colib__visual-block-row">
               <div class="v-button-colib__visual-block-cell">
                 <VButton variation="supporting">Кнопка</VButton>
               </div>
@@ -116,22 +116,37 @@ const response = [
 </script>
 
 <style scoped lang="scss">
+@use "@style/mixins" as mixins;
+
 .v-button-colib {
   &__visual-block {
     display: flex;
     flex-direction: column;
-    gap: 24px;
 
     padding-top: 12px;
   }
 
-  &__visual-block-column {
+  &__visual-block-row {
     display: flex;
     gap: 4px;
+
+    padding-block: 12px;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--app-color-primary-dark);
+    }
+
+    @include mixins.md-max {
+      flex-direction: column;
+    }
   }
 
   &__visual-block-cell {
     align-self: anchor-center;
+
+    @include mixins.md-max {
+      align-self: start;
+    }
   }
 }
 </style>

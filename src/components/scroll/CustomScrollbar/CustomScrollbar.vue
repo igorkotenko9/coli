@@ -262,7 +262,7 @@ defineExpose({
     grid-area: view;
 
     height: 100%;
-    max-height: var(--wrap-max-height);
+    max-height: fit-content;
 
     overflow: auto;
 
@@ -277,6 +277,8 @@ defineExpose({
 
   &__view {
     flex-grow: 1;
+
+    padding: 1px;
   }
 
   &__bar {
