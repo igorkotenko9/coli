@@ -5,7 +5,15 @@
       :active-item="componentName"
       :navigation-data="componentsList"
     />
-    <div class="the-colib-page__component">
+    <div v-if="componentName === '/library'" class="the-colib-page__main">
+      <VTitle class="the-colib-page__title" variation="h1"
+        >Библиотека компонентов ColibUI</VTitle
+      >
+      <div class="the-colib-page__text">
+        Воспользуйтесь боковым меню, чтобы найти и изучить выбранный компонент.
+      </div>
+    </div>
+    <div v-else class="the-colib-page__component">
       <RouterView v-slot="{ Component }">
         <Component :is="Component" />
       </RouterView>
@@ -21,6 +29,7 @@ import { useAxios } from "@hooks/useAxios";
 
 import VPageNavigation from "@components/VPageNavigation/VPageNavigation.vue";
 import { type PageNavigationGroupData } from "@components/VPageNavigation/VPageNavigation.vue";
+import VTitle from "@components/VTitle/VTitle.vue";
 </script>
 
 <script setup lang="ts">
@@ -60,8 +69,26 @@ getList();
     place-content: flex-end;
   }
 
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: -webkit-fill-available;
+  }
+
   &__component {
     width: -webkit-fill-available;
+  }
+
+  &__title {
+    @include mixins.h1;
+    color: var(--app-color-brown-norm);
+  }
+
+  &__text {
+    @include mixins.body-2;
+    color: var(--app-color-primary-norm);
   }
 }
 </style>

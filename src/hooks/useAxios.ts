@@ -293,7 +293,7 @@ export function useAxios<T = any, R = AxiosResponse<T>, D = any>(
     fullUrl = finalUrl;
   } else {
     const baseUrl = window.location.origin + (import.meta.env.BASE_URL || "");
-    fullUrl = `${baseUrl.replace(/\/+$/, "")  }/${  finalUrl.replace(/^\/+/, "")}`;
+    fullUrl = `${baseUrl.replace(/\/+$/, "")}/${finalUrl.replace(/^\/+/, "")}`;
   }
 
   console.log("useAxios URL:", finalUrl, "->", fullUrl);

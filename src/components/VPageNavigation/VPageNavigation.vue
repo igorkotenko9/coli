@@ -260,6 +260,17 @@ watch(
 
   &__close-button {
     --icon-color: var(--app-color-brown-norm);
+    padding: 1px;
+
+    &:hover {
+      --icon-color: var(--app-color-brown-light);
+      --icon-background-color: var(--app-color-brown-dark);
+    }
+
+    &:active {
+      --icon-color: var(--app-color-brown-medium);
+      --icon-background-color: var(--app-color-brown-ultrapale);
+    }
   }
 
   &__block-title {

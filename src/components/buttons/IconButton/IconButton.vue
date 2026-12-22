@@ -77,9 +77,11 @@ const iconVariationClass = computed(
 <style scoped lang="scss">
 .icon-button {
   --icon-size: var(--icon-button-icon-size, 24px);
+  --icon-background-color: transparent;
 
   display: flex;
 
+  background-color: var(--icon-background-color);
   border-radius: 4px;
 
   transition-duration: 0.5s;
@@ -98,14 +100,12 @@ const iconVariationClass = computed(
 
     &:hover {
       --icon-color: var(--app-color-primary-light);
-
-      background-color: var(--app-color-primary-dark);
+      --icon-background-color: var(--app-color-primary-dark);
     }
 
     &:active {
       --icon-color: var(--app-color-primary-dark);
-
-      background-color: var(--app-color-primary-light);
+      --icon-background-color: var(--app-color-primary-light);
     }
 
     &:disabled {
@@ -119,8 +119,7 @@ const iconVariationClass = computed(
 
   &--active {
     --icon-color: var(--app-color-primary-light);
-
-    background-color: var(--app-color-secondary-norm);
+    --icon-background-color: var(--app-color-secondary-norm);
   }
 
   &--circle {
@@ -128,14 +127,12 @@ const iconVariationClass = computed(
 
     &:hover {
       --icon-color: var(--app-color-secondary-text);
-
-      background-color: var(--app-color-brown-pale);
+      --icon-background-color: var(--app-color-brown-pale);
     }
 
     &:active {
       --icon-color: var(--app-color-primary-dark);
-
-      background-color: var(--app-color-secondary-light);
+      --icon-background-color: var(--app-color-secondary-light);
     }
 
     &:disabled {
