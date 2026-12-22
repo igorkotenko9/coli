@@ -1,35 +1,37 @@
 <template>
   <div class="component-library-view-table">
     <div class="component-library-view-table__name">Свойства и методы</div>
-    <div class="component-library-view-table__table">
-      <div
-        class="component-library-view-table__tableline component-library-view-table__headline"
-      >
+    <div class="component-library-view-table__table-wrapper">
+      <div class="component-library-view-table__table">
         <div
-          class="component-library-view-table__cell component-library-view-table__property"
+          class="component-library-view-table__tableline component-library-view-table__headline"
         >
-          Свойство
+          <div
+            class="component-library-view-table__cell component-library-view-table__property"
+          >
+            Свойство
+          </div>
+          <div
+            class="component-library-view-table__cell component-library-view-table__description"
+          >
+            Описание
+          </div>
         </div>
         <div
-          class="component-library-view-table__cell component-library-view-table__description"
+          v-for="(item, index) in props.propertiesList"
+          :key="Object.keys(item)[0] ?? index"
+          class="component-library-view-table__tableline"
         >
-          Описание
+          <div
+            class="component-library-view-table__cell component-library-view-table__property"
+          >
+            <code>{{ Object.keys(item)[0] }}</code>
+          </div>
+          <div
+            v-html="item[Object.keys(item)[0]!]"
+            class="component-library-view-table__cell component-library-view-table__description"
+          />
         </div>
-      </div>
-      <div
-        v-for="(item, index) in props.propertiesList"
-        :key="Object.keys(item)[0] ?? index"
-        class="component-library-view-table__tableline"
-      >
-        <div
-          class="component-library-view-table__cell component-library-view-table__property"
-        >
-          <code>{{ Object.keys(item)[0] }}</code>
-        </div>
-        <div
-          v-html="item[Object.keys(item)[0]!]"
-          class="component-library-view-table__cell component-library-view-table__description"
-        />
       </div>
     </div>
   </div>
@@ -74,9 +76,19 @@ const props = defineProps(getProps());
     color: var(--app-color-brown-norm);
   }
 
+  &__table-wrapper {
+    @include mixins.lg-max {
+      overflow: scroll;
+    }
+  }
+
   &__table {
     display: flex;
     flex-direction: column;
+
+    @include mixins.lg-max {
+      min-width: 1000px;
+    }
   }
 
   &__tableline {
@@ -111,6 +123,10 @@ const props = defineProps(getProps());
     place-content: center;
 
     border-right: 1px solid var(--app-color-primary-dark);
+
+    @include mixins.lg-max {
+      overflow: scroll;
+    }
   }
 
   &__description {

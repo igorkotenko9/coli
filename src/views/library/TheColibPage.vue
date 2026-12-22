@@ -1,6 +1,10 @@
 <template>
   <div class="the-colib-page">
-    <VPageNavigation menu-name="Компоненты" :navigation-data="componentsList" />
+    <VPageNavigation
+      menu-name="Компоненты"
+      :active-item="componentName"
+      :navigation-data="componentsList"
+    />
     <div class="the-colib-page__component">
       <RouterView v-slot="{ Component }">
         <Component :is="Component" />
@@ -10,8 +14,8 @@
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
-import { RouterView } from "vue-router";
+import { computed, ref } from "vue";
+import { RouterView, useRoute } from "vue-router";
 
 import { useAxios } from "@hooks/useAxios";
 
@@ -21,6 +25,10 @@ import { type PageNavigationGroupData } from "@components/VPageNavigation/VPageN
 
 <script setup lang="ts">
 const componentsList = ref<PageNavigationGroupData>();
+
+const route = useRoute();
+
+const componentName = computed(() => route.fullPath);
 
 const getList = async () => {
   const { execute, data } = useAxios<{
@@ -40,11 +48,17 @@ getList();
 </script>
 
 <style scoped lang="scss">
+@use "@style/mixins" as mixins;
+
 .the-colib-page {
   display: flex;
   gap: 32px;
 
   padding: 32px;
+
+  @include mixins.lg-max {
+    place-content: flex-end;
+  }
 
   &__component {
     width: -webkit-fill-available;

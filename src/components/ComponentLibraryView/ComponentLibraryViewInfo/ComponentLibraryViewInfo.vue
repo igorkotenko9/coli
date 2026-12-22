@@ -42,5 +42,10 @@ const props = defineProps(getProps());
     @include mixins.h2;
     color: var(--app-color-brown-norm);
   }
+
+  &__description {
+    /* stylelint-disable-next-line declaration-property-value-keyword-no-deprecated */
+    word-break: break-word;
+  }
 }
 </style>
