@@ -22,7 +22,7 @@
 
       <div class="top-navbar__block top-navbar__right">
         <IconButton
-          class="top-navbar__search-button"
+          class="top-navbar__open-search-button"
           icon-name="magnifier-input"
           :is-active="isShowSearch"
           @click="showSearchFieldButtonHandler"
@@ -38,10 +38,12 @@
 
     <Transition>
       <div v-if="isShowSearch" class="top-navbar__search">
-        <VTextField class="top-navbar__search-field" />
-        <VButton class="top-navbar__search-button" icon-name="magnifier"
-          >Найти</VButton
-        >
+        <VTextField
+          class="top-navbar__search-field"
+          inputmode="search"
+          placeholder="Введите запрос"
+          type="search"
+        />
       </div>
     </Transition>
   </div>
@@ -180,13 +182,17 @@ getContent();
     padding-inline: 32px;
   }
 
-  &__search-button {
+  &__open-search-button {
     justify-content: center;
     align-items: center;
 
     width: 36px;
     height: 36px;
     padding: 4px;
+  }
+
+  &__search-button {
+    width: fit-content;
   }
 
   &__search {
@@ -197,32 +203,33 @@ getContent();
     justify-content: center;
 
     width: 100%;
-    padding-block: 16px;
-    padding-inline: 96px;
+    padding-block: 12px;
+    padding-inline: 12px;
 
-    background-color: var(--app-color-background-dark);
-    border-radius: 0 0 8px 8px;
-    box-shadow: 0 6px 6px -6px var(--app-color-brown-light);
+    background-color: var(--app-color-primary-norm);
+    box-shadow: 0 6px 6px -6px var(--app-color-primary-norm);
   }
 
   &__search-field {
-    width: 100%;
+    width: 50%;
+    min-width: 350px;
   }
 
   box-shadow: 0 0 6px 0 var(--app-color-brown-light);
 }
 
-.v-enter-active,
-.v-leave-active {
-  transition:
-    opacity 0.5s ease,
-    transform 0.5s ease;
-}
-
 .v-enter-from,
 .v-leave-to {
-  opacity: 0;
+  transform: translateX(-100%);
+}
 
-  transform: translateY(-10px);
+.v-enter-to,
+.v-leave-from {
+  transform: translateX(0);
+}
+
+.v-enter-active,
+.v-leave-active {
+  transition: transform 0.5s ease-in-out;
 }
 </style>

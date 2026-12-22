@@ -296,7 +296,7 @@ const defaultSlotProps = computed<DefaultSlotProps>(() => {
   --field-cursor: var(--v-field-cursor, text);
 
   // colors
-  --field-text-color: var(--v-field-text-color, var(--app-color-brown-red));
+  --field-text-color: var(--v-field-text-color, var(--app-color-black));
   --field-background-color: var(
     --v-field-background-color,
     var(--app-color-white)
@@ -305,7 +305,7 @@ const defaultSlotProps = computed<DefaultSlotProps>(() => {
   --field-icons-color: var(--field-text-color);
   --field-placeholder-color: var(
     --v-field-placeholder-color,
-    var(--app-color-brown-norm)
+    var(--app-color-black)
   );
 
   // typography
