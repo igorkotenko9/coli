@@ -5,26 +5,27 @@
       :active-item="componentName"
       :navigation-data="componentsList"
     />
-    <div v-if="componentName === '/library'" class="the-colib-page__main">
-      <VTitle class="the-colib-page__title" variation="h1"
-        >Библиотека компонентов ColibUI</VTitle
-      >
-      <div class="the-colib-page__text">
-        Воспользуйтесь боковым меню, чтобы найти и изучить выбранный компонент.
+    <VTransition animation-name="list" appear mode="out-in">
+      <div v-if="componentName === '/library'" class="the-colib-page__main">
+        <VTitle class="the-colib-page__title" variation="h1"
+          >Библиотека компонентов ColibUI</VTitle
+        >
+        <div class="the-colib-page__text">
+          Воспользуйтесь боковым меню, чтобы найти и изучить выбранный
+          компонент.
+        </div>
       </div>
-    </div>
-    <div v-else class="the-colib-page__component">
-      <RouterView v-slot="{ Component }">
-        <VTransition animation-name="list" mode="out-in">
+      <div v-else class="the-colib-page__component">
+        <RouterView v-slot="{ Component }">
           <Component :is="Component" />
-        </VTransition>
-      </RouterView>
-    </div>
+        </RouterView>
+      </div>
+    </VTransition>
   </div>
 </template>
 
 <script lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { RouterView, useRoute } from "vue-router";
 
 import { useAxios } from "@hooks/useAxios";
@@ -57,6 +58,10 @@ const getList = async () => {
 };
 
 getList();
+
+watch(componentName, () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 </script>
 
 <style scoped lang="scss">
