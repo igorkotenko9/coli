@@ -1,17 +1,20 @@
 <template>
   <LinkButton
     class="icon-button"
-    :class="[buttonVariationClass, { 'icon-button--active': isActive }]"
-    :button-type="props.buttonType"
+    :class="[rootDynamicClasses, { 'icon-button--active': isActive }]"
+    :disabled="disabled"
     :download="download"
     :mode="mode"
+    :type="props.type"
   >
     <VIcon
+      v-if="!isLoading"
       class="icon-button__icon"
       :class="[iconVariationClass]"
       :icon-name="props.iconName"
     />
-    <slot name="dropdown" />
+    <slot v-if="!isLoading" name="dropdown" />
+    <EasyLoader v-if="isLoading" class="icon-button__loader" />
   </LinkButton>
 </template>
 
@@ -22,6 +25,7 @@ import { propsFactory } from "@utils";
 
 import { type ButtonTypes, type LinkButtonModes } from "@components/LinkButton";
 import { type VIconIconsNames } from "@components/VIcon";
+import EasyLoader from "@components/loaders/EasyLoader/EasyLoader.vue";
 export type VariationButton = "circle" | "primary" | "simplified";
 
 export const getIconButtonProps = propsFactory({
@@ -35,7 +39,7 @@ export const getIconButtonProps = propsFactory({
     required: false,
     default: "primary",
   },
-  buttonType: {
+  type: {
     type: String as PropType<ButtonTypes>,
     required: false,
     default: "button",
@@ -52,6 +56,11 @@ export const getIconButtonProps = propsFactory({
     type: Boolean,
     default: false,
   },
+  isLoading: {
+    type: true,
+    required: false,
+  },
+  disabled: Boolean,
 });
 
 export type Props = ExtractPropTypes<ReturnType<typeof getIconButtonProps>>;
@@ -67,11 +76,16 @@ const props = defineProps({
   ...getIconButtonProps(),
 });
 
-const buttonVariationClass = computed(() => `icon-button--${props.variation}`);
-
 const iconVariationClass = computed(
   () => `icon-button__icon--${props.variation}`,
 );
+
+const rootDynamicClasses = computed(() => {
+  return [
+    props.disabled && "icon-button--disabled",
+    props.variation && `icon-button--${props.variation}`,
+  ].filter(Boolean);
+});
 </script>
 
 <style scoped lang="scss">
@@ -138,6 +152,11 @@ const iconVariationClass = computed(
     &:disabled {
       --icon-color: var(--app-color-brown-light);
     }
+  }
+
+  &__loader {
+    width: var(--easy-loader-width, 16px);
+    height: var(--easy-loader-height, 16px);
   }
 }
 </style>

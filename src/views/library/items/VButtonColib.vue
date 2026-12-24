@@ -210,7 +210,6 @@
                 <VButton icon-name="save">Сохранить</VButton>
               </div>
               <div class="v-button-colib__visual-block-cell">
-                Большой
                 <p>
                   <code
                     >&lt;VButton
@@ -224,7 +223,6 @@
                 <VButton icon-name="calendar">Календарь</VButton>
               </div>
               <div class="v-button-colib__visual-block-cell">
-                Средний
                 <p>
                   <code
                     >&lt;VButton
@@ -244,7 +242,7 @@
                 >
               </div>
               <div class="v-button-colib__visual-block-cell">
-                Большой
+                Слева
                 <p>
                   <code
                     >&lt;VButton
@@ -265,7 +263,7 @@
                 >
               </div>
               <div class="v-button-colib__visual-block-cell">
-                Средний
+                Справа
                 <p>
                   <code
                     >&lt;VButton iconName="arrow-right"
