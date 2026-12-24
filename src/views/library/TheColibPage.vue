@@ -15,7 +15,9 @@
     </div>
     <div v-else class="the-colib-page__component">
       <RouterView v-slot="{ Component }">
-        <Component :is="Component" />
+        <VTransition animation-name="list" mode="out-in">
+          <Component :is="Component" />
+        </VTransition>
       </RouterView>
     </div>
   </div>
@@ -30,6 +32,7 @@ import { useAxios } from "@hooks/useAxios";
 import VPageNavigation from "@components/VPageNavigation/VPageNavigation.vue";
 import { type PageNavigationGroupData } from "@components/VPageNavigation/VPageNavigation.vue";
 import VTitle from "@components/VTitle/VTitle.vue";
+import VTransition from "@components/animations/VTransition/VTransition.vue";
 </script>
 
 <script setup lang="ts">
