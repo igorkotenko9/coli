@@ -33,6 +33,9 @@ const props = defineProps({
   tag: {
     type: String as PropType<Tags>,
   },
+  appear: {
+    type: Boolean,
+  },
 });
 
 defineOptions({ inheritAttrs: false });
@@ -76,6 +79,7 @@ const attributes = computed<{
   const baseProps = {
     class: [attrs.class],
     name: `${props.animationName}-`,
+    appear: props.appear,
   };
 
   if (props.isGroup) {
