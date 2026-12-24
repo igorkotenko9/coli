@@ -15,7 +15,7 @@
           />
         </template>
       </div>
-      <CustomScrollbarWithButtons always>
+      <CustomScrollbar always>
         <div class="general-news__items general-news__items--compact">
           <template v-for="item in props.generalNewsData" :key="item.id">
             <PrimaryGeneralNews
@@ -28,7 +28,7 @@
             />
           </template>
         </div>
-      </CustomScrollbarWithButtons>
+      </CustomScrollbar>
     </div>
     <VButton
       class="general-news__show-more-button"
@@ -51,7 +51,7 @@ import { propsFactory } from "@utils";
 
 import VTitle from "@components/VTitle/VTitle.vue";
 import VButton from "@components/buttons/VButton/VButton.vue";
-import CustomScrollbarWithButtons from "@components/scroll/CustomScrollbarWithButtons/CustomScrollbarWithButtons.vue";
+import CustomScrollbar from "@components/scroll/CustomScrollbar/CustomScrollbar.vue";
 
 import PrimaryGeneralNews from "../PrimaryGeneralNews/PrimaryGeneralNews.vue";
 
