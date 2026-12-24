@@ -13,7 +13,7 @@ import { propsFactory } from "@utils";
 
 type Modes = "button" | "link";
 type ExtendedMode = "div" | "span" | Modes;
-type ButtonTypes = "button" | "reset" | "submit";
+type ButtonTypes = "button" | "submit";
 type LinkTargets = "_blank" | "_parent" | "_self" | "_top";
 
 export const getProps = propsFactory({
