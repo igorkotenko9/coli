@@ -5,22 +5,22 @@
       :active-item="componentName"
       :navigation-data="componentsList"
     />
-    <VTransition animation-name="list" appear mode="out-in">
-      <div v-if="componentName === '/library'" class="the-colib-page__main">
-        <VTitle class="the-colib-page__title" variation="h1"
-          >Библиотека компонентов ColibUI</VTitle
-        >
-        <div class="the-colib-page__text">
-          Воспользуйтесь боковым меню, чтобы найти и изучить выбранный
-          компонент.
-        </div>
+
+    <div v-if="componentName === '/library'" class="the-colib-page__main">
+      <VTitle class="the-colib-page__title" variation="h1"
+        >Библиотека компонентов ColibUI</VTitle
+      >
+      <div class="the-colib-page__text">
+        Воспользуйтесь боковым меню, чтобы найти и изучить выбранный компонент.
       </div>
-      <div v-else class="the-colib-page__component">
+    </div>
+    <div v-else class="the-colib-page__component">
+      <VTransition animation-name="list" appear mode="out-in">
         <RouterView v-slot="{ Component }">
           <Component :is="Component" />
         </RouterView>
-      </div>
-    </VTransition>
+      </VTransition>
+    </div>
   </div>
 </template>
 
