@@ -165,7 +165,7 @@ const attributes = computed<{
   &--enter-active,
   &--leave-active {
     transition-property: all !important;
-    transition-duration: 0.5s !important;
+    transition-duration: 0.3s !important;
     transition-timing-function: ease !important;
   }
 
