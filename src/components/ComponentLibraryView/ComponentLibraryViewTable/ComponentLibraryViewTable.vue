@@ -133,6 +133,8 @@ const props = defineProps(getProps());
     flex-basis: 80%;
     flex-grow: 0;
     flex-shrink: 0;
+
+    overflow-wrap: anywhere;
   }
 }
 </style>

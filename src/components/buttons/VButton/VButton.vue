@@ -2,9 +2,9 @@
   <LinkButton
     class="v-button"
     :class="rootDynamicClasses"
-    :button-type="buttonType"
     :disabled="disabled"
     :mode="mode"
+    :type="type"
   >
     <span class="v-button__content">
       <VIcon
@@ -33,7 +33,7 @@ export type VariationButton = "accent" | "accept" | "primary" | "supporting";
 export type IconPositions = "left" | "right";
 
 const props = defineProps({
-  buttonType: {
+  type: {
     type: String as PropType<ButtonTypes>,
     default: "button",
   },
@@ -154,6 +154,7 @@ const iconDynamicClasses = computed(() => {
 
     &:active {
       --icon-color: var(--app-color-white);
+      background-color: var(--app-color-red-light);
     }
   }
 
@@ -175,6 +176,7 @@ const iconDynamicClasses = computed(() => {
 
     &:active {
       --icon-color: var(--app-color-white);
+      background-color: var(--app-color-green-light);
     }
   }
 
