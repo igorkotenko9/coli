@@ -92,6 +92,7 @@ const rootDynamicClasses = computed(() => {
 .icon-button {
   --icon-size: var(--icon-button-icon-size, 24px);
   --icon-background-color: transparent;
+  --icon-button-border-color: transparent;
 
   display: flex;
 
@@ -134,6 +135,8 @@ const rootDynamicClasses = computed(() => {
   &--active {
     --icon-color: var(--app-color-background);
     --icon-background-color: var(--app-color-primary-norm);
+
+    box-shadow: 0 0 0 1px var(--icon-button-border-color);
   }
 
   &--circle {

@@ -28,11 +28,19 @@
           @click="showSearchFieldButtonHandler"
         />
         <VButton
+          v-if="screenWidth >= 576"
           icon-name="person"
           size="middle"
           @click="authorizationButtonHandler"
           >Войти</VButton
         >
+        <IconButton
+          v-else
+          class="top-navbar__auth-icon-button"
+          icon-name="person"
+          :is-active="isOpenAuthorizationModal"
+          @click="authorizationButtonHandler"
+        />
       </div>
     </div>
 
@@ -71,7 +79,7 @@ export type NavbarData = {
 </script>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 
 import VButton from "@components/buttons/VButton/VButton.vue";
 import AuthorizationModal from "@components/modals/AuthorizationModal/AuthorizationModal.vue";
@@ -83,6 +91,7 @@ defineProps(getProps());
 const isOpenAuthorizationModal = ref<boolean>(false);
 const isShowMobileMenu = ref<boolean>(false);
 const isShowSearch = ref<boolean>(false);
+const screenWidth = ref(screen.width);
 
 const authorizationButtonHandler = () => {
   isOpenAuthorizationModal.value = true;
@@ -90,6 +99,10 @@ const authorizationButtonHandler = () => {
 
 const mobileMenuButtonHandler = () => {
   isShowMobileMenu.value = !isShowMobileMenu.value;
+};
+
+const handleResize = () => {
+  screenWidth.value = window.innerWidth;
 };
 
 const navbarData = ref<NavbarData>();
@@ -141,6 +154,14 @@ const showSearchFieldButtonHandler = () => {
   isShowSearch.value = !isShowSearch.value;
 };
 
+onMounted(() => {
+  window.addEventListener("resize", handleResize);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("resize", handleResize);
+});
+
 getContent();
 </script>
 
@@ -156,6 +177,24 @@ getContent();
     gap: 8px;
   }
 
+  &__logo-image {
+    padding-block: 12px;
+    padding-inline: 18px;
+
+    @include mixins.lg-max {
+      padding-block: 6px;
+      padding-inline: 9px;
+    }
+
+    @include mixins.sm-max {
+      padding: 2px;
+    }
+  }
+
+  &__auth-icon-button {
+    padding: 4px;
+  }
+
   &__content {
     display: flex;
     justify-content: space-between;
@@ -166,8 +205,7 @@ getContent();
     align-items: center;
     align-self: center;
 
-    width: 50px;
-    height: 50px;
+    padding: 4px;
 
     @include mixins.lg-min {
       display: none;
@@ -180,19 +218,21 @@ getContent();
     align-items: center;
 
     padding-inline: 32px;
+
+    @include mixins.lg-max {
+      padding-inline: 16px;
+    }
+
+    @include mixins.sm-max {
+      padding-inline: 4px;
+    }
   }
 
   &__open-search-button {
     justify-content: center;
     align-items: center;
 
-    width: 36px;
-    height: 36px;
     padding: 4px;
-  }
-
-  &__search-button {
-    width: fit-content;
   }
 
   &__search {

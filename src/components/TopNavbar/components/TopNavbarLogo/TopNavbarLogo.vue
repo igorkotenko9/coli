@@ -28,9 +28,6 @@ defineProps({
   justify-content: space-between;
   align-items: center;
 
-  padding-block: 12px;
-  padding-inline: 18px;
-
   background-color: var(--app-color-primary-norm);
   box-shadow: 0 0 1px 0 var(--app-color-black);
 

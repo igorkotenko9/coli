@@ -1,8 +1,8 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <template>
-  <div class="the-404">
+  <div class="the-403">
     <VIcon icon-name="alert" />
-    <VTitle class="the-404__title" tag="div" variation="h1">
+    <VTitle class="the-403__title" tag="div" variation="h1">
       Доступ запрещен
     </VTitle>
   </div>
@@ -16,7 +16,7 @@ import VTitle from "@components/VTitle";
 <style scoped lang="scss">
 @use "@style/mixins" as mixins;
 
-.the-404 {
+.the-403 {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -25,7 +25,7 @@ import VTitle from "@components/VTitle";
 
   height: 92vh;
 
-  color: var(--app-color-primary-norm);
+  color: var(--app-color-brown-norm);
 
   &__subtitle {
     @include mixins.subtitle-1;

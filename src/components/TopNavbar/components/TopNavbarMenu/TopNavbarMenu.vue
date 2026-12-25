@@ -16,7 +16,11 @@
   </div>
   <Teleport to="#overlays">
     <VTransition animation-name="fade">
-      <div v-if="proxiedIsOpen" class="top-navbar-menu__backdrop-mobile" />
+      <div
+        v-if="proxiedIsOpen"
+        class="top-navbar-menu__backdrop-mobile"
+        @click="closeMobileMenu"
+      />
     </VTransition>
     <Transition name="slide-mobile">
       <div v-if="proxiedIsOpen" class="top-navbar-menu__mobile-menu">

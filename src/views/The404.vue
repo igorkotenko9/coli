@@ -24,7 +24,7 @@ import VTitle from "@components/VTitle";
 
   height: 92vh;
 
-  color: var(--app-color-primary-norm);
+  color: var(--app-color-brown-norm);
 
   &__subtitle {
     @include mixins.subtitle-1;
