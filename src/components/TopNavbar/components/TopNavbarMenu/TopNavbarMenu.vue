@@ -172,7 +172,7 @@ watch(
   &__mobile-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    justify-items: center;
   }
 
   &__mobile-name {
