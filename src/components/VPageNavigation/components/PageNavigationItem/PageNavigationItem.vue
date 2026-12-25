@@ -53,7 +53,6 @@ const isActiveItem = computed(() => {
 
 .page-navigation-item {
   @include mixins.body-regular;
-  padding: 4px 8px;
 
   border-radius: 4px;
 
@@ -84,6 +83,7 @@ const isActiveItem = computed(() => {
     display: block;
 
     width: 100%;
+    padding: 4px 8px;
 
     white-space: nowrap;
 
